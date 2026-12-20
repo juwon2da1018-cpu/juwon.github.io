@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김주원 Brand Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+ --paper:#f3f2ee;--paper2:#eae9e4;--ink:#111;--grey:#5f5f5a;--line:#d3d2cc;
+ --dark:#121212;--card:#1d1d1c;--dgrey:#a6a6a0;--dline:#333331;--pt:#dff25c;
+ --dis:'Anton','Noto Sans KR',sans-serif;--kr:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+ --w:1240px;--pad:clamp(20px,4vw,48px);--hd:60px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 12px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--kr);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--pt);outline-offset:3px}
+.in{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.dis{font-family:var(--dis);font-weight:400;letter-spacing:.01em;line-height:.95;text-transform:uppercase;overflow-wrap:normal;word-break:normal}
+.lbl{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.dk .lbl{color:var(--dgrey)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.rv.on,.no-js .rv{opacity:1;transform:none}
+.hl{background:linear-gradient(transparent 58%,var(--pt) 58%);padding:0 2px}
+
+/* 브랜드 로고 (img/logo/*.png 가 있으면 이미지, 없으면 글자) */
+.lg{display:inline-flex;align-items:center;vertical-align:baseline}
+.lg img{display:none;height:.78em;width:auto;filter:brightness(0);margin-right:.08em;transform:translateY(.02em)}
+.lg.has img{display:block}.lg.has em{display:none}
+.lg em{font-style:normal}
+.dk .lg img,.tile .lg img,.onimg .lg img{filter:brightness(0) invert(1)}
+
+/* 수정 전용 표시 (공개 화면에서는 숨김) */
+.todo{display:none}
+body.editing .todo{display:inline;background:var(--pt);color:#111;padding:0 3px}
+.tdonly{display:none!important}
+body.editing .tdonly{display:block!important}
+body.editing .ph-empty{display:grid!important}
+.ph-empty{display:none;place-items:center;background:var(--paper2);border:1.5px dashed var(--line);border-radius:10px;color:var(--grey);font-size:13px;min-height:120px}
+
+/* ---------- 상단 메뉴 ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;height:var(--hd);background:rgba(243,242,238,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+.top.dark{background:rgba(18,18,18,.92);color:#f1f1ec;border-color:var(--dline)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--hd)}
+.logo{font-family:var(--dis);font-size:21px;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:2px}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.06em;padding:9px 12px;border-radius:99px;border:0;background:none;cursor:pointer;opacity:.72;transition:opacity .2s,background .2s}
+.menu>li>a:hover,.menu>li>button:hover,.menu>li>button[aria-expanded=true]{opacity:1}
+.menu>li>.on{opacity:1;background:var(--ink);color:var(--paper)}
+.top.dark .menu>li>.on{background:var(--pt);color:#111}
+.menu .car{font-size:10px;transition:transform .2s}
+.menu button[aria-expanded=true] .car{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 8px);left:0;min-width:280px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd.open{opacity:1;visibility:visible;transform:none}
+.dd a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:14.5px}
+.dd a:hover,.dd a:focus-visible{background:var(--paper)}
+.dd a b{font-size:12px;font-weight:900;min-width:34px;color:var(--grey)}
+.dd a.ov{font-weight:700;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:4px}
+
+/* ---------- 01 HERO ---------- */
+.hero{padding:calc(var(--hd) + 28px) 0 0}
+.hero .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(64vh,620px)}
+.hero h1{font-size:clamp(60px,8.6vw,124px);margin:4px 0 26px}
+.hero .en{font-size:clamp(20px,2vw,27px);font-weight:700;line-height:1.3}
+.stage{position:relative;aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:var(--paper2)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s ease;transform:scale(1.06)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
+.stage .cap span{font-size:12.5px;font-weight:700;background:rgba(0,0,0,.55);padding:5px 11px;border-radius:99px}
+.dots{display:flex}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transition:background .2s,transform .2s}
+.dots button[aria-current=true] i{background:var(--pt);transform:scale(1.3)}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(28px,4vw,44px)}
+.jump a{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px 24px 24px;text-decoration:none;border-radius:12px;border:1px solid var(--line);transition:background .3s,color .3s,transform .3s}
+.jump a:first-child{background:var(--ink);color:#f1f1ec;border-color:var(--ink)}
+.jump a:hover{background:var(--pt);color:#111;transform:translateY(-3px)}
+.jump .t{font-family:var(--dis);font-size:clamp(26px,2.6vw,36px);line-height:1;text-transform:uppercase;margin-top:6px}
+.jump .lbl{color:inherit;opacity:.7}
+.jump .ar{font-size:26px;transition:transform .3s}
+.jump a:hover .ar{transform:translate(4px,-4px)}
+
+/* ---------- 공통 섹션 ---------- */
+.sec{padding:clamp(72px,9vw,120px) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.dk .sh{border-color:var(--dline)}
+.sh h2{font-size:clamp(38px,4.6vw,64px);margin-top:8px}
+.sh p{font-size:16px;color:var(--grey);max-width:520px}
+.sh .lbl.sk{font-size:16px;font-weight:700;letter-spacing:-.005em;text-transform:none;max-width:none;white-space:nowrap;opacity:.85}
+@media(max-width:900px){.sh .lbl.sk{white-space:normal;font-size:14.5px}}
+.dk .sh p{color:var(--dgrey)}
+.dk{background:var(--dark);color:#f1f1ec}
+
+/* ---------- 02 PROFILE ---------- */
+#profile{background:#fff}
+.hello{font-size:clamp(26px,3vw,40px);font-weight:900;line-height:1.35;letter-spacing:-.02em;margin:10px 0 clamp(28px,4vw,44px)}
+.about{display:grid;grid-template-columns:220px minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.about .photo{border-radius:12px;overflow:hidden;aspect-ratio:3/4}
+.about .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s}
+.about .photo:hover img{transform:scale(1.04)}
+.about h4{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--grey);margin-bottom:8px}
+.we li{padding:12px 0;border-top:1px solid var(--line)}
+.we small{display:block;font-size:12.5px;color:var(--grey)}
+.we b{display:block;font-size:17px;line-height:1.35;margin-top:2px}
+.we span{display:block;font-size:13.5px;color:var(--grey)}
+.facts>div+div{margin-top:22px}
+.facts p{font-size:15px;line-height:1.8}
+.facts p em{font-style:normal;color:var(--grey);margin-left:6px}
+.facts p b{font-weight:700}
+
+.cmap{margin-top:clamp(48px,6vw,72px);background:var(--dark);color:#f2f2ee;border-radius:16px;padding:clamp(20px,3vw,36px)}
+.cmap .hd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.cmap h3{font-size:clamp(30px,3.4vw,44px)}
+.ramp{position:relative;aspect-ratio:1400/250;margin-left:52px}
+.ramp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ramp .ar{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform 1s cubic-bezier(.2,.7,.2,1),fill .5s}
+.ramp.on .ar{transform:none}
+.ramp .ar1{transition-delay:.15s}.ramp .ar2{transition-delay:.45s}.ramp .ar3{transition-delay:.75s}
+.ramp .ln{stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1) .9s}
+.ramp.on .ln{stroke-dashoffset:0}
+.ramp .nd{transform:scale(0);transform-origin:center;transform-box:fill-box;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.ramp.on .nd{transform:none}
+.ramp.on .nd1{transition-delay:1s}.ramp.on .nd2{transition-delay:1.6s}.ramp.on .nd3{transition-delay:2.2s}.ramp.on .nd4{transition-delay:2.8s}
+.ramp .lb{position:absolute;bottom:8%;width:33.3%;font-family:var(--dis);text-transform:uppercase;letter-spacing:.03em;text-align:center;font-size:clamp(14px,1.7vw,24px);opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s,color .4s}
+.ramp.on .lb{opacity:1;transform:none}
+.ramp .lb1,.ramp .lb2{color:#e8e8e4}.ramp .lb3{color:#111}
+.ramp .lb1{transition-delay:1.1s}.ramp .lb2{transition-delay:1.5s}.ramp .lb3{transition-delay:1.9s}
+.ramp.h1 .ar1,.ramp.h2 .ar2,.ramp.h3 .ar3{fill:var(--pt)}
+.ramp.h1 .lb1,.ramp.h2 .lb2,.ramp.h3 .lb3{color:#111}
+.cgrid{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr));column-gap:12px;margin-top:14px}
+.cgrid .side{display:flex;align-items:center;justify-content:center;position:relative}
+.cgrid .side span{font-family:var(--dis);font-size:15px;line-height:1.05;color:var(--pt);text-align:center;width:1ch;word-break:break-all;letter-spacing:.02em}
+.cgrid .side::after{content:"";position:absolute;right:2px;top:14px;bottom:14px;width:2px;background:var(--pt);border-radius:2px}
+.cc{background:var(--card);padding:16px 20px;transition:background .4s}
+.cc.h{border-radius:12px 12px 0 0;padding-top:20px}
+.cc.p{border-radius:0 0 12px 12px;padding-bottom:22px;border-top:1px dashed #3a3a38}
+.cc.on-h{background:#262624}
+.cc .pd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dgrey)}
+.cc .pd i{font-style:normal;background:var(--pt);color:#111;font-weight:900;border-radius:99px;padding:3px 12px;font-size:12.5px;white-space:nowrap}
+.cc h4{font-size:clamp(16px,1.5vw,19px);font-weight:900;margin-top:10px;line-height:1.35}
+.cc .br{font-size:13.5px;color:var(--dgrey);margin-top:2px}
+.cc ul{list-style:disc;padding-left:18px;font-size:14.5px;line-height:1.85}
+.cc.p ul{font-size:13.5px;color:#d0d0ca;line-height:1.75}
+.cc .mlb{display:none;font-family:var(--dis);color:var(--pt);font-size:14px;letter-spacing:.06em;margin-bottom:4px}
+.cc .cl{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.cc .cl a{font-size:12px;font-weight:900;color:#111;background:var(--pt);text-decoration:none;padding:2px 9px;border-radius:5px}
+.cc .cl a:hover{background:#fff}
+
+.str{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:clamp(48px,6vw,72px)}
+.str article{padding:24px 26px 6px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.str article{padding-left:26px}
+.str article+article{border-left:1px solid var(--line)}
+.str h3{font-size:clamp(32px,3.2vw,44px)}
+.str .en{font-size:14px;font-weight:700;margin-top:8px}
+.str .ko{font-size:13.5px;color:var(--grey)}
+.str ul{margin:14px 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.str ul li{font-size:13px;font-weight:500;background:var(--paper2);padding:4px 11px;border-radius:99px}
+.str p{font-size:15.5px}
+.str .tags{margin-top:12px;font-size:13px;color:var(--grey)}
+.str .lk{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.str .lk a{font-size:13px;font-weight:700;text-decoration:none;background:var(--paper2);padding:5px 13px;border-radius:99px;transition:background .2s}
+.str .lk a:hover{background:var(--pt)}
+
+/* ---------- 03 SPECIALITY ---------- */
+.sp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;min-height:min(80vh,740px)}
+.sp-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;border-radius:14px;text-decoration:none;color:#fff;background:#222;min-height:320px;isolation:isolate;padding:28px}
+.tile>.bg{position:absolute;inset:0;z-index:-2}
+.tile>.bg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease,filter .6s}
+.tile:hover>.bg img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.52);transition:background .5s}
+.tile:hover::after{background:rgba(0,0,0,.38)}
+.tile .ey{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:var(--pt)}
+.tile .tg{font-size:clamp(14px,1.3vw,17px);margin-top:10px;opacity:.92}
+.tile h3{font-size:clamp(28px,2.8vw,40px);margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25em}
+.tile.big h3{font-size:clamp(38px,4.4vw,64px)}
+.tile .knum{display:flex;gap:clamp(20px,3vw,44px);margin-top:20px;justify-content:center}
+.tile .knum div{display:flex;flex-direction:column}
+.tile .knum b{font-family:var(--dis);font-weight:400;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.tile .knum small{font-size:12px;opacity:.85;margin-top:6px}
+.tile .knum .g{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--dgrey);margin-bottom:4px}
+.tile .brands{display:flex;gap:14px;justify-content:center;align-items:center;font-size:13px;font-weight:900;letter-spacing:.06em}
+.tile .brands .lg{font-family:var(--dis);font-size:17px;font-weight:400;letter-spacing:.04em}
+.tile .go{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:18px;transition:background .3s,color .3s,transform .3s}
+.tile:hover .go{background:var(--pt);color:#111;transform:rotate(45deg)}
+.sp-note{margin-top:14px;font-size:12.5px;color:var(--dgrey)}
+
+/* ---------- 04 GENERALITY 인덱스 ---------- */
+.idx{border-top:2px solid var(--ink)}
+.idx .row{display:grid;grid-template-columns:64px 140px minmax(0,1.1fr) minmax(0,1.35fr) 40px;gap:20px;align-items:center;padding:16px 8px 16px 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer;transition:background .3s,padding .3s}
+.idx .row:hover{background:#fff;padding-left:12px}
+.idx .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pt);transform:scaleY(0);transition:transform .3s}
+.idx .row:hover::before{transform:none}
+.idx .no{font-family:var(--dis);font-size:26px}
+.idx .th{width:140px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--paper2)}
+.idx .th img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85);transition:transform .6s,filter .6s}
+.idx .row:hover .th img{transform:scale(1.06);filter:none}
+.idx .th.bl img{filter:blur(4px) grayscale(.6)}
+.idx h3{font-size:clamp(22px,2.1vw,29px)}
+.idx .area{font-size:13px;color:var(--grey);margin-top:4px}
+.idx .pj{display:grid;gap:8px}
+.idx .pj a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-decoration:none;padding:4px 8px;margin:-4px -8px;border-radius:6px}
+.idx .pj a:hover{background:var(--paper)}
+.idx .pj b{font-size:14.5px}
+.idx .pj span{font-size:12.5px;color:var(--grey);grid-column:1}
+.idx .pj .rb{grid-row:1/3;grid-column:2;align-self:center}
+.idx .ar{font-size:22px;justify-self:end;transition:transform .3s}
+.idx .row:hover .ar{transform:translate(3px,-3px)}
+.rb{display:inline-flex;flex-wrap:wrap;gap:4px}
+.rb i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--ink);color:var(--pt)}
+
+/* ---------- 05 CONTACT ---------- */
+.foot{background:var(--ink);color:#f1f1ec;padding:44px 0 30px}
+.foot .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+.foot h2{font-size:clamp(30px,3.2vw,44px)}
+.foot dl{display:flex;flex-wrap:wrap;gap:14px 36px}
+.foot dt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dgrey)}
+.foot dd a,.foot dd{font-size:16px;font-weight:700;text-decoration:none}
+.foot dd a:hover{color:var(--pt)}
+.foot .cp{margin-top:28px;padding-top:16px;border-top:1px solid var(--dline);font-size:12px;color:var(--dgrey);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- 상세 페이지 ---------- */
+#viewer{position:fixed;inset:0;z-index:80;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(30px);transition:opacity .4s,transform .45s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+#viewer.open{opacity:1;transform:none;visibility:visible}
+.vbar{position:sticky;top:0;z-index:3;background:rgba(243,242,238,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.vbar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+.vbar .cid{font-size:12.5px;font-weight:900;letter-spacing:.1em}
+.bt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px;transition:background .2s,border-color .2s}
+.bt:hover{background:var(--pt);border-color:var(--pt)}
+.vbar .pn{display:flex;gap:6px}
+.page{padding:clamp(28px,4vw,48px) 0 40px}
+.page .tagl{font-size:13.5px;font-weight:700;letter-spacing:.14em;color:var(--grey)}
+.page .ttl{font-family:var(--dis);font-weight:400;text-transform:uppercase;line-height:1;font-size:clamp(40px,5.4vw,76px);margin:10px 0 clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;align-items:center;gap:.22em}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+.pics .main{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2)}
+.pics .main img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.pics .main:hover img{transform:scale(1.03)}
+.pics .main video{width:100%;height:100%;object-fit:cover;display:block}
+.pics .main.bl img{filter:blur(8px);transform:scale(1.08)}
+.pics .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pics .thumbs figure{border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--paper2);cursor:zoom-in}
+.pics .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pics .thumbs figure:hover img{transform:scale(1.07)}
+.ptext h4{font-size:12.5px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.ptext h4+.blk{margin-top:0}
+.ptext .blk{margin-top:16px}
+.ptext h5{font-size:12.5px;font-weight:700;color:var(--grey);margin-bottom:4px}
+.ptext .blk p{font-size:16px;line-height:1.75}
+.ptext .kch{margin-top:30px}
+.ptext .blk.intent+.blk.point{margin-top:10px}
+/* 기획 의도: 큰 인용문 */
+.ptext .blk.intent{position:relative;padding:20px 22px 20px 64px;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.ptext .blk.intent::before{content:"\201C";position:absolute;left:18px;top:6px;font-family:var(--dis);font-size:64px;line-height:1;color:var(--pt);-webkit-text-stroke:1.5px var(--ink)}
+.ptext .blk.intent h5{color:var(--grey);letter-spacing:.06em}
+.ptext .blk.intent p{font-size:clamp(17px,1.5vw,20px);font-weight:700;line-height:1.6;letter-spacing:-.01em}
+/* POINT: 라임 카드 */
+.ptext .blk.point{margin-top:10px;background:var(--pt);border-radius:14px;padding:16px 22px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.ptext .blk.point h5{font-family:var(--dis);font-weight:400;font-size:26px;line-height:1;color:var(--ink);letter-spacing:.04em;margin:0;padding-right:18px;border-right:2px solid var(--ink)}
+.ptext .blk.point p{font-size:16px;font-weight:700;line-height:1.55;color:#111}
+body.editing .ptext .blk.point .todo{background:#fff}
+/* KEY CONTRIBUTIONS: 표 */
+.kc{display:block;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.kc li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;align-items:baseline;padding:11px 4px;font-size:14.5px;line-height:1.5;letter-spacing:-.01em;transition:background .25s}
+.kc li+li{border-top:1px solid var(--line)}
+.kc li:hover{background:#fff}
+.kc li b{font-weight:900;font-size:14px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.kc li b::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--pt);box-shadow:0 0 0 1.5px var(--ink)}
+.kc li:not(:has(b)){grid-template-columns:1fr;padding-left:4px}
+.role{margin-top:30px;background:var(--ink);color:#f1f1ec;border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center}
+.role h4{grid-column:1/-1;color:var(--pt);margin:0 0 4px}
+.role .who small{display:block;font-size:12.5px;color:var(--dgrey)}
+.role .who b{display:block;font-size:18px}
+.role .rb i{background:var(--pt);color:#111;font-size:12.5px;padding:4px 11px}
+.role .desc{grid-column:1/-1;font-size:15px;color:#e4e4de;margin-top:8px;padding-top:12px;border-top:1px solid var(--dline)}
+.impact{position:relative;margin-top:clamp(36px,5vw,56px);border-radius:16px;overflow:hidden;color:#fff;isolation:isolate}
+.impact>.bg{position:absolute;inset:0;z-index:-2}
+.impact>.bg img{width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.62) saturate(1.05);transform:scale(1.04)}
+.impact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.15) 100%)}
+.impact .iin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,3.5vw,44px)}
+.impact.nochart .iin{grid-template-columns:1fr}
+.impact h4{font-size:12.5px;font-weight:900;letter-spacing:.16em;color:var(--pt)}
+.impact .sub{font-size:12.5px;color:#d0d0ca;margin-top:4px}
+.kpis{display:flex;flex-wrap:wrap;gap:22px 44px;margin-top:22px}
+.kgroup{display:flex;flex-direction:column;gap:10px}
+.kgroup>span{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#d6d6d0}
+.kgroup .ks{display:flex;gap:30px;flex-wrap:wrap}
+.kpi{display:flex;flex-direction:column}
+.kpi b{font-family:var(--dis);font-weight:400;font-size:clamp(40px,4.6vw,66px);line-height:1;position:relative}
+.kpi small{font-size:13px;color:#e2e2dc;margin-top:8px}
+.kgroup .kpi b{font-size:clamp(32px,3.4vw,48px)}
+.cnt{position:relative}
+.cnt.anim{color:transparent}
+.cnt .ov{position:absolute;left:0;top:0;color:#fff}
+.chartbox{background:rgba(255,255,255,.95);color:var(--ink);border-radius:12px;padding:18px 20px}
+.chartbox h5{font-size:13px;font-weight:900}
+.chartbox .s{font-size:12px;color:var(--grey);display:block;margin-bottom:8px}
+.chartbox .cv{position:relative;height:220px}
+.chartbox{min-width:0}.chartbox .cv2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.chartbox .cv2>div{position:relative;height:200px;min-width:0;overflow:hidden}.chartbox canvas{max-width:100%}
+.rtext{margin-top:22px;font-size:clamp(17px,1.6vw,21px);font-weight:700;line-height:1.6;max-width:760px}
+.disc{font-size:12.5px;color:#cfcfc9;margin-top:18px}
+.pfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:14.5px;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--pt);color:#111}
+#lb{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.88);display:none;place-items:center;padding:24px;cursor:zoom-out}
+#lb.open{display:grid}
+#lb img{max-width:min(1100px,94vw);max-height:88vh;border-radius:8px}
+
+/* ---------- 편집 ---------- */
+#tools{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;gap:8px;opacity:.35;transition:opacity .3s}
+#tools:hover,body.editing #tools{opacity:1}
+#tools button{font-size:13px;font-weight:700;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:var(--ink);color:var(--paper);cursor:pointer;min-height:42px}
+body.editing #bEdit{background:var(--pt);color:#111}
+body.editing [contenteditable=true]{outline:1.5px dashed #9fb32a;outline-offset:3px;cursor:text}
+body.editing [contenteditable=true]:focus{outline:2px solid var(--pt);background:rgba(223,242,92,.12)}
+#toast{position:fixed;left:50%;bottom:72px;transform:translate(-50%,10px);opacity:0;background:var(--pt);color:#111;font-weight:700;font-size:13px;padding:10px 16px;border-radius:99px;z-index:99;transition:.4s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1024px){
+ .about{grid-template-columns:180px minmax(0,1fr)}
+ .about .facts{grid-column:1/-1}
+ .cgrid{grid-template-columns:1fr;row-gap:0}
+ .cgrid .side{display:none}
+ .cc .mlb{display:block}
+ .cc.p{margin-bottom:14px}
+ .ramp{margin-left:0}
+ .str{grid-template-columns:1fr}
+ .str article,.str article+article{padding:22px 0;border-left:0;border-top:1px solid var(--line)}
+ .str article:first-child{border-top:0}
+ .sp{grid-template-columns:1fr;min-height:0}
+ .tile.big{min-height:520px}
+ .idx .row{grid-template-columns:52px 110px minmax(0,1fr) 32px;gap:16px}
+ .idx .th{width:110px}
+ .idx .pj{grid-column:3/5;grid-row:2}
+ .pgrid{grid-template-columns:1fr}
+ .impact .iin{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+ :root{--hd:56px}
+ .kc li{grid-template-columns:1fr;gap:2px}
+ .ptext .blk.point{grid-template-columns:1fr}
+ .ptext .blk.point h5{border-right:0;padding:0}
+ .logo{font-size:16px}
+ .menu>li>a,.menu>li>button{padding:8px 6px;font-size:11.5px;letter-spacing:.02em}
+ .menu .hide-s{display:none}
+ .dd{position:fixed;left:12px;right:12px;top:calc(var(--hd) + 6px);min-width:0}
+ .hero .main{grid-template-columns:1fr;min-height:0}
+ .stage{aspect-ratio:4/3}
+ .jump{grid-template-columns:1fr}
+ .about{grid-template-columns:110px minmax(0,1fr)}
+ .ramp{aspect-ratio:1400/420}
+ .tile{min-height:340px}
+ .tile.big{min-height:460px}
+ .idx .row{grid-template-columns:44px 84px minmax(0,1fr);gap:12px;padding-right:0}
+ .idx .th{width:84px}
+ .idx .ar{display:none}
+ .idx .pj{grid-column:2/4}
+ .foot .row{grid-template-columns:1fr}
+ .chartbox .cv2{grid-template-columns:1fr}
+ #tools{display:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<header class="top" id="top">
+ <div class="in row">
+  <a class="logo" href="#hero">JUWON KIM</a>
+  <nav aria-label="주 메뉴">
+   <ul class="menu">
+    <li><a href="#profile" data-s="profile">PROFILE</a></li>
+    <li><button type="button" aria-expanded="false" aria-controls="ddS" data-s="speciality">SPECIALITY <span class="car" aria-hidden="true">▾</span></button>
+     <div class="dd" id="ddS">
+      <a class="ov" href="#speciality" data-ov>Overview</a>
+      <a href="#case-S01" data-case="S01"><b>S01</b>HOKA Hiking Community</a>
+      <a href="#case-S02" data-case="S02"><b>S02</b>Brand Running Community</a>
+      <a href="#case-S03" data-case="S03"><b>S03</b>ZARA ATHLETICZ Campaign</a>
+     </div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="ddG" data-s="generality">GENERALITY <span class="car" aria-hidden="true">▾</span></button>
+     <div class="dd" id="ddG">
+      <a class="ov" href="#generality" data-ov>Overview</a>
+      <a href="#case-G01A" data-case="G01A"><b>01</b>Massimo Dutti 한남 오프닝</a>
+      <a href="#case-G01B" data-case="G01B"><b>01</b>ZARA 강남 오프닝</a>
+      <a href="#case-G02" data-case="G02"><b>02</b>Art &amp; Cultural Marketing</a>
+      <a href="#case-G03" data-case="G03"><b>03</b>PR &amp; KOL Marketing</a>
+      <a href="#case-G04" data-case="G04"><b>04</b>Global HQ Communication</a>
+      <a href="#case-G05" data-case="G05"><b>05</b>Digital Campaign &amp; CRM</a>
+     </div></li>
+    <li class="hide-s"><a href="#contact" data-s="contact">CONTACT</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ========== 01 HERO ========== -->
+<section class="hero" id="hero">
+ <div class="in">
+  <div class="main">
+   <div>
+    <p class="lbl rv">Brand Marketing Portfolio</p>
+    <h1 class="dis rv" style="--d:1">Kim Juwon<br>Portfolio</h1>
+    <p class="en rv" style="--d:2">Deep in Sports.<br>Broad in Marketing.</p>
+   </div>
+   <div class="stage rv" style="--d:2" id="stage" aria-label="대표 프로젝트 이미지">
+    <img class="on" src="img/hk_a.jpg" alt="HOKA 하이킹 세션 참가자들이 바위에 모여 있는 모습" data-cap="HOKA Hiking Community">
+    <img src="img/stylerun.jpg" alt="ZARA ATHLETICZ Style Run 현장 배너" data-cap="ZARA ATHLETICZ Style Run">
+    <img src="img/md_ext.jpg" alt="Massimo Dutti 한남 플래그십 외관" data-cap="Massimo Dutti 한남 플래그십">
+    <div class="cap"><span id="stageCap">HOKA Hiking Community</span><div class="dots" id="dots"></div></div>
+   </div>
+  </div>
+  <nav class="jump rv" style="--d:3" aria-label="분야 바로가기">
+   <a href="#speciality"><div><p class="lbl">01 / Speciality</p><p class="t">Sports Marketing</p></div><span class="ar" aria-hidden="true">↗</span></a>
+   <a href="#generality"><div><p class="lbl">02 / Generality</p><p class="t">Brand Marketing</p></div><span class="ar" aria-hidden="true">↗</span></a>
+  </nav>
+ </div>
+</section>
+
+<!-- ========== 02 PROFILE ========== -->
+<section class="sec" id="profile">
+ <div class="in">
+  <p class="lbl rv">Profile / About Me</p>
+  <h2 class="hello rv">안녕하세요,<br><span class="hl">스포츠를 깊게, 트렌드를 넓게</span> 읽는 마케터 김주원입니다.</h2>
+  <div class="about">
+   <div class="photo rv"><img src="img/me.jpg" alt="김주원 프로필 사진"></div>
+   <div class="rv" style="--d:1">
+    <h4>업무 경험</h4>
+    <ul class="we">
+     <li><small>2024.04 – 2024.12 / 계약직 (8개월)</small><b>대한철인3종협회 대회운영팀</b><span>대회 운영 프로젝트 매니저</span></li>
+     <li><small>2025.10 – 2026.04 / 인턴 (6개월)</small><b>조이웍스 마케팅팀</b><span>HOKA / Saucony</span></li>
+     <li><small>2026.04 – 현재 / 계약직 (진행 중)</small><b>인디텍스 코리아 커뮤니케이션팀</b><span>ZARA / Massimo Dutti / ZARA HOME</span></li>
+    </ul>
+   </div>
+   <div class="facts rv" style="--d:2">
+    <div><h4>어학</h4><p><b>영어</b><em>비즈니스 (TOEIC 915 / TOEIC Speaking AL)</em><br><b>중국어</b><em>일상 회화 (HSK 4급)</em></p></div>
+    <div><h4>툴 &amp; 스킬</h4><p>엑셀 (Microsoft Excel)<br>파워포인트 (Microsoft PowerPoint)<br>Adobe (포토샵, 프리미어프로)<br>KAKAO BUSINESS</p></div>
+   </div>
+  </div>
+
+  <!-- Career Map -->
+  <div class="cmap rv" id="career">
+   <div class="hd2"><h3 class="dis">Career Map</h3></div>
+   <div class="ramp" id="ramp">
+    <svg viewBox="0 0 1400 250" preserveAspectRatio="none" aria-label="경력 상승 그래프">
+     <polygon class="ar ar1" points="0,190 466,138 466,250 0,250" fill="#2a2a29"/>
+     <polygon class="ar ar2" points="466,138 933,78 933,250 466,250" fill="#3d3d3b"/>
+     <polygon class="ar ar3" points="933,78 1400,14 1400,250 933,250" fill="#f2f2ee"/>
+     <polyline class="ln" points="0,190 466,138 933,78 1400,14" fill="none" stroke="#dff25c" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <svg viewBox="0 0 1400 250" preserveAspectRatio="xMidYMid meet" style="pointer-events:none" aria-hidden="true">
+     <circle class="nd nd1" cx="6" cy="190" r="8" fill="#dff25c"/><circle class="nd nd2" cx="466" cy="138" r="8" fill="#dff25c"/><circle class="nd nd3" cx="933" cy="78" r="8" fill="#dff25c"/><circle class="nd nd4" cx="1394" cy="14" r="11" fill="#fff" stroke="#dff25c" stroke-width="4"/>
+    </svg>
+    <span class="lb lb1" style="left:0">Execution</span><span class="lb lb2" style="left:33.3%">Connection</span><span class="lb lb3" style="left:66.6%">Branding</span>
+   </div>
+   <div class="cgrid" id="cgrid">
+    <div class="side" style="grid-row:1"></div>
+    <div class="cc h" data-c="1" style="grid-row:1"><p class="pd"><span>2024.04 – 2024.12 / 계약직</span><i>8개월</i></p><h4>대한철인3종협회 대회운영팀</h4><p class="br">대회 운영 프로젝트 매니저</p></div>
+    <div class="cc h" data-c="2" style="grid-row:1"><p class="pd"><span>2025.10 – 2026.04 / 인턴</span><i>6개월</i></p><h4>조이웍스 마케팅팀</h4><p class="br">HOKA / Saucony</p></div>
+    <div class="cc h" data-c="3" style="grid-row:1"><p class="pd"><span>2026.04 – 현재 / 계약직</span><i>진행 중</i></p><h4>인디텍스 코리아 커뮤니케이션팀</h4><p class="br">ZARA / Massimo Dutti / ZARA HOME</p></div>
+    <div class="side" style="grid-row:2"><span>TASK</span></div>
+    <div class="cc t" data-c="1" style="grid-row:2"><p class="mlb">TASK</p><ul><li>대회 기획 및 운영</li><li>이해관계자 조율</li><li>OWNED 채널 운영 (유튜브, 인스타그램)</li><li>AI 대회 사진 서비스 도입</li></ul></div>
+    <div class="cc t" data-c="2" style="grid-row:2"><p class="mlb">TASK</p><ul><li>브랜드 액티베이션 운영</li><li>브랜드 PR 서포트</li><li>OWNED 채널 운영 (인스타그램)</li></ul></div>
+    <div class="cc t" data-c="3" style="grid-row:2"><p class="mlb">TASK</p><ul><li>디지털 캠페인 운영<br>(카카오 채널 / CRM)</li><li>브랜드 액티베이션 서포트</li><li>브랜드 PR 서포트</li><li>트렌드 리서치 본사 보고</li></ul></div>
+    <div class="side" style="grid-row:3"><span>PROJECT</span></div>
+    <div class="cc p" data-c="1" style="grid-row:3"><p class="mlb">PROJECT</p><ul><li>IRONMAN 70.3 고성 (대회 운영 지원)</li><li>청소년 트라이애슬론 페스티벌 (PM)</li><li>참가자 경험 개선 AI 레이스포토 서비스 (기획)</li><li>유튜브 채널 활성화 (운영 관리)</li></ul></div>
+    <div class="cc p" data-c="2" style="grid-row:3"><p class="mlb">PROJECT</p><ul><li>UTMB 브랜드 액티베이션<br>(KOL 액티베이션 지원)</li><li>HOKA 러닝클럽 (운영 관리)</li><li>HOKA 그래놀라 걸 커뮤니티 이벤트<br>(프로젝트 관리)</li><li>Saucony 발렌타인 러닝클럽 (운영 관리)</li></ul></div>
+    <div class="cc p" data-c="3" style="grid-row:3"><p class="mlb">PROJECT</p><ul><li>Massimo Dutti 한남 플래그십 오프닝</li><li>ZARA 강남 플래그십 오프닝</li><li>ZARA ATHLETICZ × Ridar 러닝 커뮤니티 세션</li><li>ZARA ATHLETICZ Style Run 팝업</li><li>ZARA ATHLETICZ Style Run 이벤트</li></ul></div>
+   </div>
+  </div>
+
+  <!-- Core Strengths -->
+  <div class="str" id="strengths">
+   <article class="rv">
+    <h3 class="dis">Depth</h3><p class="en">Sports Expertise</p><p class="ko">스포츠 전문성</p>
+    <ul><li>체육 전공</li><li>스포츠 산업</li><li>러닝 커뮤니티</li></ul>
+    <p>체육 전공부터 스포츠 협회, 글로벌 스포츠 브랜드, 패션 브랜드의 스포츠 마케팅까지 스포츠 전문성을 쌓았습니다.</p>
+    <p class="tags">#체육 전공 #대한철인3종협회<br>#HOKA #Saucony #ZARA ATHLETICZ</p>
+    <div class="lk"><a href="#case-S01" data-case="S01">HOKA 하이킹 세션</a><a href="#case-S02" data-case="S02">HOKA / Saucony / ZARA 러닝 커뮤니티 세션</a><a href="#case-S03" data-case="S03">ZARA ATHLETICZ 스타일런 / 허브</a></div>
+   </article>
+   <article class="rv" style="--d:1">
+    <h3 class="dis">Breadth</h3><p class="en">Cross-industry Perspective</p><p class="ko">확장성</p>
+    <ul><li>패션 마케팅</li><li>문화 &amp; 예술 프로젝트</li><li>글로벌 본사 커뮤니케이션</li></ul>
+    <p>스포츠를 기반으로 패션, 문화, 예술, PR, 디지털 및 글로벌 커뮤니케이션까지 마케팅의 시야를 확장했습니다.</p>
+    <p class="tags">#플래그십 오프닝 #Art in Progress #KOL 액티베이션<br>#본사 시장 리포트 #카카오 채널</p>
+    <div class="lk"><a href="#case-G01A" data-case="G01A">마시모두띠 한남 / ZARA 강남 플래그십 오프닝</a><a href="#case-G02" data-case="G02">마시모두띠 Art in Progress 아트 협업</a><a href="#case-G03" data-case="G03">마시모두띠 월별 KOL 캠페인</a><a href="#case-G04" data-case="G04">본사 시장 &amp; 소비자 트렌드 리포트</a><a href="#case-G05" data-case="G05">카카오 채널 캠페인 / CRM</a></div>
+   </article>
+   <article class="rv" style="--d:2">
+    <h3 class="dis">Ownership</h3><p class="en">Proactive Execution &amp; Communication</p><p class="ko">주도성과 실행력</p>
+    <ul><li>적극적인 업무 태도</li><li>프로젝트 관리</li><li>이해관계자 커뮤니케이션</li></ul>
+    <p>주어진 역할에 머무르지 않고 적극적으로 업무 범위를 넓히며 다양한 이해관계자와 협업해 왔습니다.</p>
+    <p class="tags">#HOKA 하이킹 E2E 프로젝트 관리<br>#Art in Progress 작가 협업 제안<br>#신입 PM #고객 경험 서비스 개선</p>
+    <div class="lk"><a href="#case-S01" data-case="S01">HOKA 하이킹 세션</a><a href="#case-G02" data-case="G02">마시모두띠 Art in Progress 아트 협업</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- ========== 03 SPECIALITY ========== -->
+<section class="sec dk" id="speciality">
+ <div class="in">
+  <div class="sh rv"><div><p class="lbl sk">“스포츠”라는 키워드로 브랜드를 잇다.</p><h2 class="dis">Sports Marketing</h2></div></div>
+  <div class="sp">
+   <a class="tile big rv" href="#case-S01" data-case="S01">
+    <div class="bg"><img src="img/hk_main.jpg" alt="HOKA 하이킹 세션 참가자들" style="object-position:50% 55%"></div><span class="go" aria-hidden="true">↗</span>
+    <p class="ey">MANAGED</p>
+    <p class="tg">호카에 새로운 이미지를 더하다</p>
+    <h3 class="dis"><span class="lg" data-brand="hoka"><img alt="HOKA"><em>HOKA</em></span><span>Hiking Community</span></h3>
+    <div class="knum"><div><b class="cnt">9.8M</b><small>디지털 노출</small></div><div><b class="cnt">100+</b><small>커버리지</small></div></div>
+   </a>
+   <div class="sp-side">
+    <a class="tile rv" style="--d:1" href="#case-S02" data-case="S02">
+     <div class="bg"><img src="img/run_night.jpg" alt="야간 러닝 세션"></div><span class="go" aria-hidden="true">↗</span>
+     <p class="ey">MANAGED</p>
+     <div class="brands"><span class="lg" data-brand="hoka"><img alt="HOKA"><em>HOKA</em></span><span class="lg" data-brand="saucony"><img alt="Saucony"><em>SAUCONY</em></span><span class="lg" data-brand="zara"><img alt="ZARA"><em>ZARA</em></span></div>
+     <p class="tg">브랜드의 무드를 담은 러닝 경험을 전달하다</p>
+     <h3 class="dis">Brand Running Community</h3>
+     <div class="knum"><div><b class="cnt">3</b><small>브랜드</small></div><div><b class="cnt">14+</b><small>운영 행사</small></div></div>
+    </a>
+    <a class="tile rv" style="--d:2" href="#case-S03" data-case="S03">
+     <div class="bg"><img src="img/stylerun.jpg" alt="ZARA ATHLETICZ Style Run 현장"></div><span class="go" aria-hidden="true">↗</span>
+     <p class="ey">COORDINATED</p>
+     <p class="tg">패션에 스포츠를 더하다</p>
+     <h3 class="dis"><span class="lg" data-brand="zara"><img alt="ZARA"><em>ZARA</em></span><span>Athleticz Campaign</span></h3>
+     <div class="knum"><div><span class="g">STYLE RUN</span><b class="cnt">237+</b><small>미디어 커버리지</small></div><div><span class="g">HUB</span><b class="cnt">373K+</b><small>디지털 노출</small></div></div>
+    </a>
+   </div>
+  </div>
+  <p class="sp-note">성과 수치는 프로젝트 전체 기준입니다.</p>
+ </div>
+</section>
+
+<!-- ========== 04 GENERALITY ========== -->
+<section class="sec" id="generality">
+ <div class="in">
+  <div class="sh rv"><div><p class="lbl sk">스포츠를 기반으로 패션, 문화 / 예술, PR, 디지털, 글로벌 커뮤니케이션까지 넓혀 온 업무 범위입니다.</p><h2 class="dis">Integrated Brand Marketing</h2></div></div>
+  <div class="idx">
+   <div class="row rv" data-case="G01A"><span class="no">01</span><div class="th"><img src="img/mh_a.jpg" alt=""></div><div><h3 class="dis">New Store Opening</h3><p class="area">플래그십 오프닝</p></div>
+    <div class="pj"><a href="#case-G01A" data-case="G01A"><b>Massimo Dutti 한남</b><span>KOL 파트 기획 / 현장 운영 / 리포트</span><span class="rb"><i>Managed</i></span></a><a href="#case-G01B" data-case="G01B"><b>ZARA 강남</b><span>현장 운영 지원</span><span class="rb"><i>Supported</i></span></a></div><span class="ar" aria-hidden="true">↗</span></div>
+   <div class="row rv" data-case="G02"><span class="no">02</span><div class="th"><img src="img/ap_a.jpg" alt=""></div><div><h3 class="dis">Art &amp; Cultural Marketing</h3><p class="area">아트 협업 / 브랜드 파트너십</p></div>
+    <div class="pj"><a href="#case-G02" data-case="G02"><b>Massimo Dutti Art in Progress</b><span>제안 &amp; 기획</span><span class="rb"><i>Proposed</i></span></a></div><span class="ar" aria-hidden="true">↗</span></div>
+   <div class="row rv" data-case="G03"><span class="no">03</span><div class="th"><img src="img/mo_c.jpg" alt=""></div><div><h3 class="dis">PR &amp; KOL Marketing</h3><p class="area">월별 인플루언서 캠페인</p></div>
+    <div class="pj"><a href="#case-G03" data-case="G03"><b>Massimo Dutti 월별 KOL 캠페인</b><span>매월 6~10인 인플루언서 캠페인</span><span class="rb"><i>Managed</i></span></a></div><span class="ar" aria-hidden="true">↗</span></div>
+   <div class="row rv" data-case="G04"><span class="no">04</span><div class="th"><img src="img/rs3.jpg" alt=""></div><div><h3 class="dis">Global HQ Communication</h3><p class="area">한국 시장 리서치 / 본사 리포트</p></div>
+    <div class="pj"><a href="#case-G04" data-case="G04"><b>Market &amp; Consumer Trend Report</b><span>트렌드 리서치 본사 보고</span></a></div><span class="ar" aria-hidden="true">↗</span></div>
+   <div class="row rv" data-case="G05"><span class="no">05</span><div class="th bl"><img src="img/crm1.jpg" alt=""></div><div><h3 class="dis">Digital Campaign &amp; CRM</h3><p class="area">카카오 채널 / 앱 푸시 / 뉴스레터</p></div>
+    <div class="pj"><a href="#case-G05" data-case="G05"><b>Kakao Channel Campaign</b><span>매주 카카오 채널 푸시 / 결과 분석</span><span class="rb"><i>Managed</i></span></a></div><span class="ar" aria-hidden="true">↗</span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- ========== 05 CONTACT ========== -->
+<footer class="foot" id="contact">
+ <div class="in">
+  <div class="row">
+   <div><p class="lbl" style="color:var(--dgrey)">Contact</p><h2 class="dis" style="margin-top:6px">Let's Talk.</h2></div>
+   <dl>
+    <div><dt>Name</dt><dd>김주원 JUWON KIM</dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:juwon2da1018@gmail.com">juwon2da1018@gmail.com</a></dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+821040141971">+82 10-4014-1971</a></dd></div>
+   </dl>
+  </div>
+  <p class="cp"><span>© 2026 Juwon Kim / Brand Marketing Portfolio</span><a href="#hero" style="text-decoration:none">맨 위로 ↑</a></p>
+ </div>
+</footer>
+
+<!-- ========== 상세 페이지 (모두 이 안에서 바로 수정 가능) ========== -->
+<div id="viewer" role="dialog" aria-modal="true" aria-label="프로젝트 상세" hidden>
+ <div class="vbar"><div class="in"><button class="bt" type="button" data-close>← 목록으로</button><span class="cid" id="vcid"></span><div class="pn"><button class="bt" type="button" id="vprev" aria-label="이전 프로젝트">←</button><button class="bt" type="button" id="vnext" aria-label="다음 프로젝트">→</button></div></div></div>
+ <div class="in">
+
+ <!-- S01 -->
+ <article class="page" id="p-S01" data-label="SPECIALITY / S01" hidden>
+  <p class="tagl">호카에 새로운 이미지를 더하다</p>
+  <h2 class="ttl"><span class="lg" data-brand="hoka"><img alt="HOKA"><em>HOKA</em></span><span>Hiking Community</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main" style="aspect-ratio:4/5"><img src="img/hk_main.jpg" alt="바위에 앉아 쉬는 HOKA 하이킹 세션 참가자들" style="object-position:50% 60%"></figure>
+    <div class="thumbs"><figure><img src="img/hk_a.jpg" alt="정자 아래 바위에 모인 참가자들" loading="lazy"></figure><figure><img src="img/hk_b.jpg" alt="하이킹 중 음료를 마시는 참가자" loading="lazy"></figure><figure><img src="img/hk_c.jpg" alt="바위 산을 배경으로 선 참가자" loading="lazy"></figure><figure><img src="img/hk_e.jpg" alt="하이킹 후 저녁 식사 자리" loading="lazy"></figure><figure><img src="img/hk_f.jpg" alt="세션 중 찍은 폴라로이드 사진" loading="lazy"></figure><figure><img src="img/hk_d.jpg" alt="캠핑 의자에 앉아 쉬는 참가자" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>기능성과 퍼포먼스 중심으로 소통하던 HOKA 하이킹화를 ‘GRANOLA CORE’라는 라이프스타일 키워드로 재해석했습니다.</p></div>
+    <div class="blk point"><h5>POINT</h5><p>PRE / 당일 / 후기로 콘텐츠를 단계별로 설계해 캠페인 확산 흐름을 만들었습니다.</p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>커뮤니티 기획</b>타깃 리서치 기반 하이킹 프로그램 기획</li><li><b>이벤트 운영</b>파트너 조율 및 현장 운영</li><li><b>콘텐츠 액티베이션</b>온드미디어 콘텐츠 / UGC 가이드라인 제작</li><li><b>성과 분석</b>KPI 트래킹 및 사후 리포트 작성</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>HOKA / 조이웍스</small><b>HOKA 하이킹 세션</b></div><span class="rb"><i>Managed</i></span><p class="desc">기획부터 현장 운영, 성과 리포트까지 E2E 프로젝트 관리</p></div>
+   </div>
+  </div>
+  <section class="impact nochart"><div class="bg"><img src="img/hk_a.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 전체 성과</p>
+   <div class="kpis"><div class="kpi"><b class="cnt">9.8M</b><small>디지털 노출</small></div><div class="kpi"><b class="cnt">100+</b><small>커버리지</small></div></div>
+  </div></div></section>
+ </article>
+
+ <!-- S02 -->
+ <article class="page" id="p-S02" data-label="SPECIALITY / S02" hidden>
+  <p class="tagl">브랜드의 무드를 담은 러닝 경험을 전달하다</p>
+  <h2 class="ttl"><span>Brand Running Community</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main"><img src="img/run_palace.jpg" alt="HOKA Run Club 서촌 세션 단체 사진"></figure>
+    <div class="thumbs"><figure><img src="img/run_night.jpg" alt="야간 러닝 세션" loading="lazy"></figure><figure><img src="img/sc_b.jpg" alt="Saucony 발렌타인 러닝 세션 주행 모습" loading="lazy"></figure><figure><img src="img/sc_a.jpg" alt="Saucony 발렌타인 러닝 세션 참가자" loading="lazy"></figure><figure><img src="img/sc_c.jpg" alt="Saucony 발렌타인 러닝 세션 기념품" loading="lazy"></figure><figure><img src="img/sc_e.jpg" alt="Saucony 발렌타인 러닝 세션 단체 사진" loading="lazy"></figure><figure><img src="img/ridar.jpg" alt="ZARA ATHLETICZ x Ridar 러닝 세션" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>브랜드별 KEY 제품과 무드를 반영해 HOKA / Saucony / ZARA ATHLETICZ 각각의 러닝 세션을 설계했습니다. <span class="todo">[ZARA ATHLETICZ × Ridar 세션에서 새로운 컬렉션 무드를 반영해 구체적으로 한 일 작성]</span></p></div>
+    <div class="blk point"><h5>POINT</h5><p>공간 브랜딩으로 브랜드를 현장에 녹여내, 세션마다 차별화된 경험을 만들었습니다.</p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>브랜드 경험</b>브랜드 정체성을 러닝 경험으로 구현</li><li><b>커뮤니티 연결</b>지역 러닝 크루 및 참가자와 브랜드 연결</li><li><b>이벤트 관리</b>파트너, 일정, 현장 운영 조율</li><li><b>브랜드 일관성</b>모든 접점에서 브랜드 톤앤매너 유지</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>HOKA / Saucony / ZARA ATHLETICZ</small><b>커뮤니티 세션 운영</b></div><span class="rb"><i>Coordinated</i></span><p class="desc">브랜드별 러닝 세션 기획 및 운영</p></div>
+   </div>
+  </div>
+ </article>
+
+ <!-- S03 -->
+ <article class="page" id="p-S03" data-label="SPECIALITY / S03" hidden>
+  <p class="tagl">패션에 스포츠를 더하다</p>
+  <h2 class="ttl"><span class="lg" data-brand="zara"><img alt="ZARA"><em>ZARA</em></span><span>Athleticz Campaign</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main film" style="aspect-ratio:4/5"><video src="img/sr_film.mp4" poster="img/sr_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ZARA ATHLETICZ Style Run 참가 KOL 영상"></video></figure>
+    <div class="thumbs"><figure><img src="img/stylerun.jpg" alt="ZARA ATHLETICZ Style Run 배너" loading="lazy"></figure><figure><img src="img/hub.jpg" alt="ZARA ATHLETICZ Hub 전경" loading="lazy"></figure><figure><img src="img/sr_a.jpg" alt="Style Run 코스를 달리는 KOL" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>Style Run 대회에서 ZARA ATHLETICZ를 스타일리시한 스포츠 브랜드로 보여 주고자 했습니다. <span class="todo">[구체적으로 한 일 추가 작성]</span></p></div>
+    <div class="blk point"><h5>POINT</h5><p>ZARA의 무드 속에 스포츠의 진정성을 담고, 현장 운영 관점의 의견을 적극적으로 제안했습니다.</p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>브랜드 액티베이션</b>러닝 경험 중심의 브랜드 액티베이션 지원</li><li><b>PR &amp; 미디어</b>미디어 커뮤니케이션 및 언론 보도 조율</li><li><b>KOL &amp; 콘텐츠</b>KOL 조율 및 콘텐츠 운영 관리</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>ZARA ATHLETICZ</small><b>Style Run / Hub</b></div><span class="rb"><i>Supported</i></span><p class="desc">세션 기획 및 운영 지원</p></div>
+   </div>
+  </div>
+  <section class="impact"><div class="bg"><img src="img/stylerun.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 전체 성과</p>
+   <div class="kpis">
+    <div class="kgroup"><span>STYLE RUN</span><div class="ks"><div class="kpi"><b class="cnt" data-k="sr_cov">237+</b><small>미디어 커버리지</small></div><div class="kpi"><b class="cnt" data-k="sr_imp">2.5M+</b><small>노출</small></div></div></div>
+    <div class="kgroup"><span>HUB</span><div class="ks"><div class="kpi"><b class="cnt" data-k="hub_cov">47</b><small>커버리지</small></div><div class="kpi"><b class="cnt" data-k="hub_imp">373K+</b><small>디지털 노출</small></div></div></div>
+   </div></div>
+   <div class="chartbox"><h5>Style Run vs Hub</h5><span class="s">미디어 커버리지 / 노출 비교</span>
+    <div class="cv2"><div><canvas data-chart="bar" data-keys="sr_cov,hub_cov" data-labels="Style Run,Hub" data-title="커버리지"></canvas></div><div><canvas data-chart="bar" data-keys="sr_imp,hub_imp" data-labels="Style Run,Hub" data-title="노출"></canvas></div></div></div>
+  </div></section>
+ </article>
+
+ <!-- G01A -->
+ <article class="page" id="p-G01A" data-label="GENERALITY / 01" hidden>
+  <p class="tagl">첫 플래그십 스토어, 마시모두띠 한남</p>
+  <h2 class="ttl"><span>New Store Opening</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main film" style="aspect-ratio:4/5"><video src="img/md_film.mp4" poster="img/md_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Massimo Dutti 한남 플래그십 오프닝 영상"></video></figure>
+    <div class="thumbs"><figure><img src="img/mh_a.jpg" alt="Massimo Dutti 한남 플래그십 매장 내부" loading="lazy"></figure><figure><img src="img/mh_b.jpg" alt="오프닝 현장 티 서비스" loading="lazy"></figure><figure><img src="img/mh_c.jpg" alt="오프닝 인쇄물" loading="lazy"></figure><figure><img src="img/kol4.jpg" alt="오프닝 KOL 콘텐츠" loading="lazy"></figure><figure><img src="img/kolbox.jpg" alt="오프닝 KOL 콘텐츠" loading="lazy"></figure><figure><img src="img/md_vase.jpg" alt="매장 내 오브제" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>Massimo Dutti 플래그십 오프닝을 맞아, KOL과 VIP 경험을 중심으로 브랜드 존재감을 높이는 것을 목표로 했습니다.</p></div>
+    <div class="blk point"><h5>POINT</h5><p><span class="todo">[POINT 작성]</span></p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>프리워밍</b>오프닝 전 KOL 콘텐츠로 기대감 형성</li><li><b>오프닝 데이</b>KOL 액티베이션으로 론칭 화제성 확산</li><li><b>KOL 관리</b>두 단계 전반의 KOL 조율 및 콘텐츠 관리</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>Massimo Dutti / INDITEX</small><b>한남 플래그십 오프닝 / KOL</b></div><span class="rb"><i>Managed</i></span><p class="desc">KOL 파트 기획부터 실행, 현장 운영, 리포트까지 담당</p></div>
+   </div>
+  </div>
+  <section class="impact"><div class="bg"><img src="img/mh_a.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 전체 성과</p>
+   <div class="kpis">
+    <div class="kgroup"><span>TOTAL</span><div class="ks"><div class="kpi"><b class="cnt" data-k="md_cov">414</b><small>커버리지</small></div><div class="kpi"><b class="cnt">29M+</b><small>디지털 노출</small></div></div></div>
+    <div class="kgroup"><span>KOL SUMMARY</span><div class="ks"><div class="kpi"><b class="cnt" data-k="md_like">15.5K</b><small>좋아요</small></div><div class="kpi"><b class="cnt" data-k="md_cmt">1.1K</b><small>댓글</small></div><div class="kpi"><b class="cnt" data-k="md_eng">9.7%</b><small>참여율</small></div></div></div>
+   </div></div>
+   <div class="chartbox"><h5>KOL Summary</h5><span class="s">좋아요 / 댓글 구성과 참여율</span>
+    <div class="cv"><canvas data-chart="doughnut" data-keys="md_like,md_cmt" data-labels="좋아요,댓글" data-center="md_eng" data-title="참여율"></canvas></div></div>
+  </div></section>
+ </article>
+
+ <!-- G01B -->
+ <article class="page" id="p-G01B" data-label="GENERALITY / 01" hidden>
+  <p class="tagl">강남에서 새로운 자라를 선보이다</p>
+  <h2 class="ttl"><span>New Store Opening</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main film" style="aspect-ratio:4/5"><video src="img/gn_film.mp4" poster="img/gn_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ZARA 강남 플래그십 오프닝 필름"></video></figure>
+    <div class="thumbs"><figure><img src="img/zgn_dj.jpg" alt="오프닝 이벤트 현장" loading="lazy"></figure><figure><img src="img/zgn_a.jpg" alt="오프닝 게스트" loading="lazy"></figure><figure><img src="img/zgn_b.jpg" alt="오프닝 매장 내부" loading="lazy"></figure><figure><img src="img/gn_18.jpg" alt="매장 디스플레이" loading="lazy"></figure><figure><img src="img/gn_26.jpg" alt="매장 진열" loading="lazy"></figure><figure><img src="img/gn_30.jpg" alt="매장 라운지 공간" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p><span class="todo">[ZARA 강남 오프닝 기획 의도 작성]</span></p></div>
+    <div class="blk point"><h5>POINT</h5><p><span class="todo">[POINT 작성]</span></p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>매장 콘텐츠</b>콘텐츠 큐레이션 및 비주얼 기획</li><li><b>게스트</b>인플루언서 및 VIP 조율</li><li><b>현장 운영</b>오프닝 이벤트 준비 및 현장 운영</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>ZARA / INDITEX</small><b>ZARA 강남 플래그십 오프닝</b></div><span class="rb"><i>Supported</i></span><p class="desc">오프닝 현장 운영 지원</p></div>
+   </div>
+  </div>
+  <section class="impact"><div class="bg"><img src="img/gn_30.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 전체 성과</p>
+   <div class="kpis"><div class="kpi"><b class="cnt" data-k="zgn_cov">1K+</b><small>커버리지</small></div><div class="kpi"><b class="cnt">523</b><small>총 초청 인원</small></div></div>
+  </div>
+   <div class="chartbox"><h5>플래그십 오프닝 커버리지</h5><span class="s">두 오프닝의 커버리지 비교</span>
+    <div class="cv"><canvas data-chart="bar" data-keys="zgn_cov,md_cov" data-labels="ZARA 강남,Massimo Dutti 한남" data-title="커버리지" data-h="1"></canvas></div></div>
+  </div></section>
+ </article>
+
+ <!-- G02 -->
+ <article class="page" id="p-G02" data-label="GENERALITY / 02" hidden>
+  <p class="tagl">마시모두띠의 감각을 담은 ART IN PROGRESS</p>
+  <h2 class="ttl"><span>Art &amp; Cultural Marketing</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main" style="aspect-ratio:4/5"><img src="img/ap_a.jpg" alt="Massimo Dutti 한남 매장 창가의 설치 작품"></figure>
+    <div class="thumbs"><figure><img src="img/ap_b.jpg" alt="계단 공간을 따라 설치된 작품" loading="lazy"></figure><figure><img src="img/ap_c.jpg" alt="Art in Progress 소개 벽면" loading="lazy"></figure><figure><img src="img/md_art.jpg" alt="매장 내 설치 작품" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>Massimo Dutti의 브랜드 미학을 매장 공간에 담아, 차별화된 고객 경험을 만들고자 했습니다.</p></div>
+    <div class="blk point"><h5>POINT</h5><p><span class="todo">[POINT 작성]</span></p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>아티스트 제안</b>브랜드 미학에 맞는 국내 신진 작가 제안</li><li><b>협업 성사</b>공간 맞춤형(site-specific) 설치 작품 협업</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>Massimo Dutti 한남</small><b>Art in Progress</b></div><span class="rb"><i>Proposed</i></span><p class="desc">작가 제안 및 협업 기획</p></div>
+   </div>
+  </div>
+  <section class="impact nochart"><div class="bg"><img src="img/ap_b.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 결과</p>
+   <p class="rtext">설치 작품이 매장의 차별화된 포토 스팟이 되어, 방문객의 자발적인 참여를 이끌었습니다.</p>
+  </div></div></section>
+ </article>
+
+ <!-- G03 -->
+ <article class="page" id="p-G03" data-label="GENERALITY / 03" hidden>
+  <p class="tagl">매월 새롭게 만나는 마시모두띠</p>
+  <h2 class="ttl"><span>PR &amp; KOL Marketing</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main" style="aspect-ratio:4/5"><img src="img/mo_c.jpg" alt="월별 캠페인 인플루언서 콘텐츠"></figure>
+    <div class="thumbs"><figure><img src="img/mo_a.jpg" alt="월별 캠페인 인플루언서 콘텐츠" loading="lazy"></figure><figure><img src="img/mo_b.jpg" alt="월별 캠페인 인플루언서 콘텐츠" loading="lazy"></figure><figure><img src="img/mo_e.jpg" alt="월별 캠페인 인플루언서 콘텐츠" loading="lazy"></figure><figure><img src="img/mo_d.jpg" alt="월별 캠페인 인플루언서 콘텐츠" loading="lazy"></figure><figure><img src="img/mo_g.jpg" alt="월별 캠페인 인플루언서 콘텐츠" loading="lazy"></figure><figure><img src="img/mo_f.jpg" alt="월별 캠페인 인플루언서 콘텐츠" loading="lazy"></figure></div></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>매월 새로운 THEME으로 인플루언서를 발굴해, Massimo Dutti의 스타일을 꾸준히 확산시키는 월별 캠페인을 운영했습니다. (매월 6~10인)</p></div>
+    <div class="blk point"><h5>POINT</h5><p><span class="todo">[POINT 작성]</span></p></div>
+    <h4 class="kch tdh">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><span class="todo">[직접 한 일 작성: 예) 테마 기획 / 인플루언서 발굴 / 섭외 / 콘텐츠 관리]</span></li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>Massimo Dutti</small><b>월별 KOL 캠페인</b></div><span class="rb"><i>Managed</i></span><p class="desc">캠페인 기획부터 운영까지 전담 (Owned)</p></div>
+   </div>
+  </div>
+  <section class="impact nochart tdsec"><div class="bg"><img src="img/mo_e.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 결과</p>
+   <p class="rtext"><span class="todo">[결과 업데이트 예정]</span></p>
+  </div></div></section>
+ </article>
+
+ <!-- G04 -->
+ <article class="page" id="p-G04" data-label="GENERALITY / 04" hidden>
+  <p class="tagl"><span class="todo">[한 줄 문구 작성]</span></p>
+  <h2 class="ttl"><span>Global HQ Communication</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main"><img src="img/rs3.jpg" alt="한국 시장 트렌드 리포트 표지"></figure></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>한국 시장의 트렌드와 경쟁사 동향을 데이터 기반으로 정리해 스페인 본사에 보고했습니다.</p></div>
+    <div class="blk point"><h5>POINT</h5><p><span class="todo">[POINT 작성]</span></p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>시장 리서치</b>거시경제, 패션 시장, 온라인 트렌드, 매장 오픈, 팝업, CSR</li><li><b>데이터 구조화</b>정량 데이터 수집 및 Excel 기반 정리</li><li><b>비주얼 큐레이션</b>핵심 통계와 비주얼로 보고서 시각화</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>INDITEX → 스페인 본사</small><b>시장 &amp; 소비자 트렌드 리서치</b></div><span class="rb"><span class="todo">[역할 배지 확인]</span></span><p class="desc">한국 시장 트렌드 리서치 및 본사 보고</p></div>
+   </div>
+  </div>
+  <section class="impact nochart"><div class="bg"><img src="img/rs3.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 결과</p>
+   <p class="rtext">업계 트렌드, 경쟁사 동향, 새로운 소비자 기회를 담은 시장 인사이트를 본사에 전달했습니다.</p>
+  </div></div></section>
+ </article>
+
+ <!-- G05 -->
+ <article class="page" id="p-G05" data-label="GENERALITY / 05" hidden>
+  <p class="tagl">KAKAO CHANNEL / APP PUSH / NEWS LETTER</p>
+  <h2 class="ttl"><span>Digital Campaign &amp; CRM</span></h2>
+  <div class="pgrid">
+   <div class="pics"><figure class="main bl"><img src="img/crm1.jpg" alt="카카오 채널 성과 리포트 (수치 비공개로 흐림 처리)"></figure></div>
+   <div class="ptext">
+    <h4>PROJECT OVERVIEW</h4>
+    <div class="blk intent"><h5>캠페인 기획 의도</h5><p>브랜드 톤에 맞춘 카카오 채널 메시지로 고객 참여를 높이고, 온라인 트래픽을 견인하는 것을 목표로 했습니다.</p></div>
+    <div class="blk point"><h5>POINT</h5><p><span class="todo">[POINT 작성]</span></p></div>
+    <h4 class="kch">KEY CONTRIBUTIONS</h4>
+    <ul class="kc"><li><b>캠페인 기획</b>목표와 타깃에 맞춘 메시지 기획</li><li><b>콘텐츠 관리</b>소재, 카피라이팅, 발송 일정 조율</li><li><b>캠페인 실행</b>매주 카카오 채널 푸시 발송 및 운영</li><li><b>성과 분석</b>CTR, 참여, 전환 분석 및 최적화</li></ul>
+    <div class="role"><h4>MY ROLE</h4><div class="who"><small>INDITEX</small><b>카카오 채널 캠페인</b></div><span class="rb"><i>Managed</i></span><p class="desc">매주 카카오 채널 푸시 발송 및 성과 분석</p></div>
+   </div>
+  </div>
+  <section class="impact nochart"><div class="bg"><img src="img/crm1.jpg" alt=""></div><div class="iin"><div>
+   <h4>PROJECT IMPACT</h4><p class="sub">프로젝트 결과</p>
+   <p class="rtext">성과 지표는 회사 기밀이라 공개하지 않습니다.</p>
+  </div></div></section>
+ </article>
+
+ <div class="pfoot"><button class="btn" type="button" data-close>← 목록으로</button><button class="btn" type="button" id="vnext2">다음 프로젝트 →</button></div>
+ <p style="font-size:12.5px;color:var(--grey);padding:14px 0 50px">성과 수치는 프로젝트 전체 기준이며 개인 단독 성과가 아닙니다. 개인 기여는 MY ROLE과 KEY CONTRIBUTIONS에 정리했습니다.</p>
+ </div>
+</div>
+
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<div id="tools"><button id="bEdit" type="button" title="E 키">✎ 편집</button><button id="bSave" type="button" title="편집 중 S 키">HTML 저장</button></div>
+<div id="toast" role="status"></div>
+
+<script id="app">
+document.body.classList.remove('no-js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ORDER=['S01','S02','S03','G01A','G01B','G02','G03','G04','G05'];
+
+/* ---------- 브랜드 로고: img/logo/hoka.png, saucony.png, zara.png (배경 없는 PNG) 가 있으면 자동으로 이미지로 바뀜 ---------- */
+$$('.lg').forEach(el=>{const im=el.querySelector('img');if(!im)return;im.onload=()=>el.classList.add('has');im.onerror=()=>el.classList.remove('has');im.src='img/logo/'+el.dataset.brand+'.png';});
+
+/* ---------- 수정 전용 표시 정리 ---------- */
+function markTodo(){
+ $$('.todo').forEach(t=>{if(!/^\s*\[/.test(t.textContent)&&t.textContent.trim()){t.replaceWith(document.createTextNode(t.textContent));}});
+ $$('.ptext .blk,.page .tagl,.impact.tdsec,.kch.tdh,.kc').forEach(b=>{const c=b.cloneNode(true);c.querySelectorAll('.todo').forEach(x=>x.remove());const empty=!c.textContent.replace(/POINT|캠페인 기획 의도|PROJECT IMPACT|프로젝트 결과|KEY CONTRIBUTIONS/g,'').trim();
+  b.classList.toggle('tdonly',empty);
+  if(b.matches('.kc')){const h=b.previousElementSibling;if(h&&h.matches('.kch'))h.classList.toggle('tdonly',empty);}});
+ $$('.ptext').forEach(pt=>{const h=pt.querySelector('h4:not(.kch)');if(h)h.classList.toggle('tdonly',!pt.querySelector('.blk:not(.tdonly)'));});
+}
+markTodo();
+
+/* ---------- 숫자 / 차트 ---------- */
+const parseNum=s=>{const m=String(s).replace(/,/g,'').match(/([\d.]+)\s*([KkMm만]?)/);if(!m)return 0;let v=parseFloat(m[1]);const u=m[2].toUpperCase();if(u==='K')v*=1e3;if(u==='M')v*=1e6;if(u==='만')v*=1e4;return v;};
+const kv=k=>{const el=$('[data-k="'+k+'"]');return el?parseNum(el.textContent):0;};
+const ktext=k=>{const el=$('[data-k="'+k+'"]');return el?el.textContent.trim():'';};
+const fmt=v=>v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,'')+'M':v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(Math.round(v));
+const charts=new Map();
+function drawCharts(scope){
+ if(!window.Chart)return;
+ Chart.defaults.font.family="'Noto Sans KR',sans-serif";Chart.defaults.color='#5f5f5a';
+ $$('canvas[data-chart]',scope).forEach(cv=>{
+  if(charts.has(cv)){charts.get(cv).destroy();}
+  const keys=cv.dataset.keys.split(','),labels=cv.dataset.labels.split(','),vals=keys.map(kv);
+  let ch;
+  if(cv.dataset.chart==='doughnut'){
+   const center={id:'center',afterDraw(c){const{ctx,chartArea:a}=c;ctx.save();ctx.textAlign='center';ctx.fillStyle='#111';ctx.font="400 34px Anton, sans-serif";ctx.fillText(ktext(cv.dataset.center),(a.left+a.right)/2,(a.top+a.bottom)/2+8);ctx.font="700 12px 'Noto Sans KR'";ctx.fillStyle='#5f5f5a';ctx.fillText(cv.dataset.title,(a.left+a.right)/2,(a.top+a.bottom)/2+30);ctx.restore();}};
+   ch=new Chart(cv,{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:['#dff25c','#111'],borderWidth:0,hoverOffset:6}]},options:{maintainAspectRatio:false,cutout:'68%',animation:{animateRotate:true,duration:1400},plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:12}}},tooltip:{callbacks:{label:c=>' '+c.label+' '+ktext(keys[c.dataIndex])}}}},plugins:[center]});
+  }else{
+   const horiz=cv.dataset.h==='1';
+   ch=new Chart(cv,{type:'bar',data:{labels,datasets:[{label:cv.dataset.title,data:vals,backgroundColor:vals.map((v,i)=>i===0?'#dff25c':'#111'),borderRadius:6,maxBarThickness:46}]},
+    options:{indexAxis:horiz?'y':'x',maintainAspectRatio:false,animation:{duration:1300,easing:'easeOutQuart'},plugins:{legend:{display:false},title:{display:true,text:cv.dataset.title,align:'start',font:{size:12,weight:'700'},color:'#111'},tooltip:{callbacks:{label:c=>' '+ktext(keys[c.dataIndex])}}},
+     scales:{[horiz?'x':'y']:{beginAtZero:true,grid:{color:'#eee'},ticks:{callback:v=>fmt(v),font:{size:11}}},[horiz?'y':'x']:{grid:{display:false},ticks:{font:{size:12,weight:'700'},color:'#111'}}}}});
+  }
+  charts.set(cv,ch);
+ });
+}
+/* 숫자 올라가는 효과: 원래 글자는 그대로 두고 위에 덮어서 보여 줌 */
+function countUp(el){
+ if(el.dataset.done||document.body.classList.contains('editing'))return;el.dataset.done=1;
+ const txt=el.textContent.trim(),m=txt.match(/^([^\d]*)([\d.]+)(.*)$/);if(!m)return;
+ const target=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length,ov=document.createElement('span');ov.className='ov';ov.setAttribute('aria-hidden','true');
+ el.classList.add('anim');el.appendChild(ov);const t0=performance.now(),dur=1500;
+ const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ov.textContent=m[1]+(target*e).toFixed(dec)+m[3];if(p<1)requestAnimationFrame(step);else{ov.remove();el.classList.remove('anim');}};requestAnimationFrame(step);
+}
+
+/* ---------- 등장 효과 ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('on');
+ if(t.matches('.cnt'))countUp(t);io.unobserve(t);}),{threshold:.15});
+$$('.rv,.ramp,.cnt').forEach(el=>io.observe(el));
+setTimeout(()=>$$('.rv,.ramp').forEach(el=>el.classList.add('on')),3500);
+/* 경력 카드에 마우스를 올리면 그래프 구간 강조 */
+{const rp=$('#ramp');$$('#cgrid .cc').forEach(c=>{const n=c.dataset.c;c.addEventListener('mouseenter',()=>{rp.classList.add('h'+n);$$('#cgrid .cc[data-c="'+n+'"]').forEach(x=>x.classList.add('on-h'));});c.addEventListener('mouseleave',()=>{rp.classList.remove('h'+n);$$('#cgrid .cc').forEach(x=>x.classList.remove('on-h'));});});}
+
+/* ---------- HERO 이미지 전환 ---------- */
+{const st=$('#stage'),ims=$$('img',st),cap=$('#stageCap'),dots=$('#dots');let k=0,tm;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ims.forEach((im,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',im.dataset.cap+' 보기');if(!i)b.setAttribute('aria-current','true');b.innerHTML='<i></i>';dots.appendChild(b);});
+ const show=i=>{k=i;ims.forEach((im,j)=>im.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));cap.textContent=ims[i].dataset.cap;};
+ const run=()=>{clearInterval(tm);if(!rm)tm=setInterval(()=>show((k+1)%ims.length),5000);};
+ [...dots.children].forEach((d,i)=>d.onclick=()=>{show(i);run();});st.addEventListener('mouseenter',()=>clearInterval(tm));st.addEventListener('mouseleave',run);run();}
+
+/* ---------- 드롭다운 메뉴 ---------- */
+{const btns=$$('.menu button[aria-controls]');const closeAll=ex=>btns.forEach(b=>{if(b!==ex){b.setAttribute('aria-expanded','false');$('#'+b.getAttribute('aria-controls')).classList.remove('open');}});
+ btns.forEach(b=>{const dd=$('#'+b.getAttribute('aria-controls')),li=b.parentElement;const set=on=>{b.setAttribute('aria-expanded',on);dd.classList.toggle('open',on);};
+  b.addEventListener('click',e=>{e.stopPropagation();const isOpen=b.getAttribute('aria-expanded')==='true';const on=!isOpen||dd.dataset.by==='hover';dd.dataset.by='click';closeAll(b);set(on);if(on&&e.detail===0)dd.querySelector('a').focus({preventScroll:true});});
+  if(matchMedia('(hover:hover)').matches){li.addEventListener('mouseenter',()=>{closeAll(b);if(b.getAttribute('aria-expanded')!=='true')dd.dataset.by='hover';set(true);});li.addEventListener('mouseleave',()=>set(false));}
+  dd.addEventListener('keydown',e=>{const it=$$('a',dd),i=it.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();it[(i+1)%it.length].focus();}if(e.key==='ArrowUp'){e.preventDefault();it[(i-1+it.length)%it.length].focus();}if(e.key==='Escape'){set(false);b.focus();}});
+  dd.addEventListener('click',()=>set(false));});
+ document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeAll();});}
+
+/* ---------- 상세 페이지 열기 / 닫기 ---------- */
+const vw=$('#viewer');let cur=null,backY=0,backEl=null;
+function openCase(id,push=true){
+ const pg=$('#p-'+id);if(!pg)return;
+ if(!vw.classList.contains('open')){backY=scrollY;backEl=document.activeElement;vw.hidden=false;requestAnimationFrame(()=>vw.classList.add('open'));document.body.style.overflow='hidden';}
+ $$('.page',vw).forEach(p=>p.hidden=p!==pg);cur=id;$('#vcid').textContent=pg.dataset.label;vw.scrollTop=0;
+ const nx=ORDER[(ORDER.indexOf(id)+1)%ORDER.length];$('#vnext2').textContent='다음 프로젝트 / '+$('#p-'+nx+' .ttl').textContent.trim()+' →';
+ $$('.cnt',pg).forEach(c=>{delete c.dataset.done;});setTimeout(()=>{$$('.cnt',pg).forEach(countUp);drawCharts(pg);},350);
+ $('[data-close]',vw).focus({preventScroll:true});
+ if(push)try{history.pushState({c:id},'','#case-'+id);}catch(e){}
+}
+function closeCase(fromPop){if(!vw.classList.contains('open'))return;vw.classList.remove('open');setTimeout(()=>{vw.hidden=true;},450);document.body.style.overflow='';scrollTo({top:backY,behavior:'instant'});if(backEl&&backEl.focus)backEl.focus({preventScroll:true});if(!fromPop)try{history.back();}catch(e){}}
+const step=d=>{const i=ORDER.indexOf(cur);const id=ORDER[(i+d+ORDER.length)%ORDER.length];openCase(id,false);try{history.replaceState({c:id},'','#case-'+id);}catch(e){}};
+$('#vprev').onclick=()=>step(-1);$('#vnext').onclick=()=>step(1);$('#vnext2').onclick=()=>step(1);
+document.addEventListener('click',e=>{
+ if(document.body.classList.contains('editing'))return;
+ if(e.target.closest('[data-close]')){e.preventDefault();closeCase();return;}
+ const f=e.target.closest('.thumbs figure,.pics .main');if(f&&vw.contains(f)&&!f.classList.contains('bl')&&f.querySelector('img')){const im=f.querySelector('img');$('#lb img').src=im.src;$('#lb img').alt=im.alt;$('#lb').classList.add('open');return;}
+ const b=e.target.closest('[data-case]');if(b){e.preventDefault();if(vw.classList.contains('open')){openCase(b.dataset.case,false);try{history.replaceState({c:b.dataset.case},'','#case-'+b.dataset.case);}catch(x){}}else openCase(b.dataset.case);return;}
+ const ov=e.target.closest('[data-ov]');if(ov&&vw.classList.contains('open')){e.preventDefault();closeCase();setTimeout(()=>$(ov.getAttribute('href')).scrollIntoView(),60);}
+});
+$('#lb').onclick=()=>$('#lb').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if(vw.classList.contains('open')&&!document.body.classList.contains('editing'))closeCase();}
+ if(vw.classList.contains('open')&&!document.body.classList.contains('editing')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);}});
+addEventListener('popstate',()=>{const m=location.hash.match(/^#case-(\w+)/);if(m)openCase(m[1],false);else closeCase(true);});
+{const m=location.hash.match(/^#case-(\w+)/);if(m){try{history.replaceState(null,'',location.pathname+location.search);history.pushState({c:m[1]},'','#case-'+m[1]);}catch(e){}openCase(m[1],false);}}
+
+/* ---------- 스크롤에 따라 메뉴 표시 ---------- */
+{const top=$('#top'),items=$$('.menu [data-s]'),secs=items.map(a=>$('#'+a.dataset.s)),spe=$('#speciality');let tk=0;
+ const upd=()=>{tk=0;const y=innerHeight*.35;let c=null;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)c=i;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=secs.length-1;
+  items.forEach((a,i)=>a.classList.toggle('on',i===c));const r=spe.getBoundingClientRect();top.classList.toggle('dark',r.top<60&&r.bottom>60);};
+ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd);},{passive:true});addEventListener('resize',upd);upd();}
+
+/* ---------- 바로 편집 (E: 편집 켜기 / 끄기, 편집 중 S: 저장) ---------- */
+{
+ const SEL='.who b,h1,h2:not(.ttl),.ttl>span:not(.lg),h3:not(.dis.tile-h),h4,h5,p:not(.cap):not(.pd),li,dd,dt,small,.kpi b,.kgroup>span,.pd>span,.pd>i,.rb>i,.todo,.tile .tg,.tile .ey,figcaption';
+ const SKIP='#tools,#toast,.menu,.dd,#stage .cap,.jump,.vbar,.pfoot,#lb,.lk,.cl,.idx .pj a';
+ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200);};
+ let downloads=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{downloads=d;}).catch(()=>{});}catch(e){}
+ function edit(){
+  const on=document.body.classList.toggle('editing');
+  $$(SEL).forEach(el=>{if(el.closest(SKIP))return;if(el.parentElement&&el.parentElement.closest('[contenteditable=true]')&&!el.matches('.todo'))return;on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable');});
+  $$('.cnt .ov').forEach(o=>o.remove());$$('.cnt.anim').forEach(c=>c.classList.remove('anim'));
+  $('#bEdit').textContent=on?'✓ 편집 끝':'✎ 편집';
+  if(!on){markTodo();if(cur)drawCharts($('#p-'+cur));}
+  toast(on?'글자를 눌러 바로 고치세요. 사진을 누르면 다른 사진으로 바꿀 수 있어요. 라임색 [ ] 칸은 공개 화면에 안 보이는 작성용 칸이에요':'편집을 마쳤어요. 저장하려면 HTML 저장을 누르세요');
+ }
+ function buildHTML(){
+  const cl=document.documentElement.cloneNode(true);
+  cl.querySelectorAll('script').forEach(sc=>{if(sc.id!=='app'&&/__FRAME_PREAMBLE|frame-runtime|claude\.hot/.test(sc.textContent))sc.remove();});
+  [...cl.querySelector('head').childNodes].forEach(n=>{if(n.nodeType===8&&/frame-runtime/.test(n.nodeValue))n.remove();});
+  ['data-theme','data-viewer-font','style'].forEach(a=>cl.removeAttribute(a));
+  cl.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  const b=cl.querySelector('body');b.className='no-js';b.removeAttribute('style');
+  cl.querySelectorAll('.rv.on,.ramp.on').forEach(e=>e.classList.remove('on','h1','h2','h3'));
+  cl.querySelectorAll('.on-h,.tdonly').forEach(e=>e.classList.remove('on-h','tdonly'));
+  cl.querySelectorAll('.menu .on').forEach(e=>e.classList.remove('on'));cl.querySelector('#top').classList.remove('dark');
+  cl.querySelectorAll('.cnt').forEach(e=>{e.classList.remove('anim');delete e.dataset.done;e.querySelectorAll('.ov').forEach(o=>o.remove());});
+  cl.querySelectorAll('canvas').forEach(c=>{c.removeAttribute('style');c.removeAttribute('width');c.removeAttribute('height');});
+  cl.querySelectorAll('.lg').forEach(e=>{e.classList.remove('has');const im=e.querySelector('img');if(im)im.removeAttribute('src');});
+  const v=cl.querySelector('#viewer');v.hidden=true;v.classList.remove('open');cl.querySelectorAll('.page').forEach(p=>p.hidden=true);
+  cl.querySelector('#dots').innerHTML='';cl.querySelectorAll('#stage img').forEach((im,i)=>im.classList.toggle('on',i===0));
+  cl.querySelector('#stageCap').textContent=cl.querySelector('#stage img').dataset.cap;
+  cl.querySelector('#lb').classList.remove('open');cl.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));cl.querySelectorAll('[aria-expanded]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  cl.querySelector('#bEdit').textContent='✎ 편집';cl.querySelector('#toast').className='';cl.querySelector('#toast').textContent='';
+  return '<!DOCTYPE html>\n'+cl.outerHTML;
+ }
+ async function save(){
+  const html=buildHTML();
+  if(downloads){try{await downloads.save({filename:'index.html',data:html});toast('index.html을 저장했어요. img 폴더 옆에 두세요');return;}catch(e){}}
+  if(window.self===window.top){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();toast('index.html을 저장했어요. img 폴더 옆에 두세요');return;}
+  try{await navigator.clipboard.writeText(html);toast('이 화면에서는 파일 저장이 막혀 있어 HTML을 복사했어요. 폴더의 index.html에 붙여 넣으세요');}catch(e){toast('저장할 수 없어요. 폴더의 index.html을 브라우저로 열어 편집하세요');}
+ }
+ $('#bEdit').onclick=edit;$('#bSave').onclick=save;
+ addEventListener('keydown',e=>{if(e.target.isContentEditable||/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='e'||e.key==='E')edit();if((e.key==='s'||e.key==='S')&&document.body.classList.contains('editing')){e.preventDefault();save();}});
+ /* 편집 중 사진을 누르면 파일 이름을 바꿔 다른 사진으로 교체 (img 폴더 안 파일) */
+ document.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;const im=e.target.closest('.pics img,.tile .bg img,.impact .bg img,.idx .th img,#stage img,.about .photo img');if(!im)return;e.preventDefault();e.stopPropagation();
+  const curName=(im.getAttribute('src')||'').replace(/^img\//,'');const nn=prompt('바꿀 사진 파일 이름 (img 폴더 안). 예: hoka4.jpg',curName);if(nn&&nn.trim()){im.setAttribute('src','img/'+nn.trim().replace(/^img\//,''));toast('사진을 바꿨어요. 저장하면 반영돼요');}},true);
+ /* 편집 중에는 링크 이동 막기 */
+ document.addEventListener('click',e=>{if(document.body.classList.contains('editing')&&e.target.closest('a')&&!e.target.closest('#tools'))e.preventDefault();},true);
+}
+</script>
+</body>
+</html>
